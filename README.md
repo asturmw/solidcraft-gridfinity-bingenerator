@@ -41,4 +41,8 @@ even when SolidCraft reports a closed body. `check-out/` keeps the resulting des
 Trap: a sketch corner is only fixed when its expression names a parameter. With plain numbers the sketch keeps
 2 degrees of freedom and the bin gets the wrong shape after a parameter change, without any error.
 
-`src-plugin/wit/plugin.wit` is copied from SolidCraft v0.71.0 (Apache-2.0). Copy it again when a SolidCraft update refuses the plugin.
+`src-plugin/wit/plugin.wit` is copied from SolidCraft v0.71.0 (MIT OR Apache-2.0). Copy it again when a SolidCraft update refuses the plugin.
+
+## License
+
+Apache-2.0, see `LICENSE` and `NOTICE`. An independent plugin, not made or endorsed by the SolidCraft maintainers.

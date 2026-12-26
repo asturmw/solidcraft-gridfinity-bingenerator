@@ -1,0 +1,10 @@
+Bin Maker, a plugin for SolidCraft.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+src-plugin/wit/plugin.wit is the plugin interface published by SolidCraft,
+https://github.com/tangency-labs/solidcraft, Copyright (c) 2026 SolidCraft contributors,
+MIT OR Apache-2.0. It is included unchanged so the plugin can be built.
+
+Gridfinity is by Zack Freedman.
+
+This is an independent plugin, not made or endorsed by the SolidCraft maintainers.
