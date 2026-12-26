@@ -1,0 +1,33 @@
+{
+ "entry": "bin",
+ "params": {
+  "length": 3,
+  "width": 2,
+  "height": 5,
+  "stackable": false,
+  "solid": false,
+  "wall": 1.6,
+  "floor": 2.25,
+  "columns": 4,
+  "rows": 2,
+  "magnets": false
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "body": "Bin1",
+    "size_mm": [
+     125.5,
+     83.5,
+     35
+    ]
+   }
+  },
+  "model": {
+   "body_count": 1,
+   "total": {
+    "volume_mm3": 99785.42497816545
+   }
+  }
+ }
+}

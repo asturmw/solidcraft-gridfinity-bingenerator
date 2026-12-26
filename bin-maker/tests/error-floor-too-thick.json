@@ -1,0 +1,19 @@
+{
+ "entry": "bin",
+ "params": {
+  "length": 2,
+  "width": 1,
+  "height": 2,
+  "stackable": true,
+  "solid": false,
+  "wall": 1.2,
+  "floor": 9,
+  "columns": 1,
+  "rows": 1,
+  "magnets": false
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "no room inside"
+ }
+}
