@@ -1,10 +1,10 @@
 {
   "id": "bin-maker",
   "name": "Bin Maker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Parametric Gridfinity bins: length, width and height in units, stackable or not, with dividers, magnet holes or a solid block for your own pockets.",
   "min_host_version": "0.71.0",
-  "capabilities": ["commands@0.2"],
+  "capabilities": ["commands@0.2", "dialog@0.1"],
   "runtime": {
     "module": "bin-maker.wasm",
     "commands": [
@@ -15,6 +15,7 @@
     "entries": [{
       "name": "bin",
       "effect": "edit",
+      "dialog_hook": true,
       "description": "Adds one Gridfinity bin. Length and width are in units of 42 mm, height in units of 7 mm.",
       "input_schema": {
         "type": "object",

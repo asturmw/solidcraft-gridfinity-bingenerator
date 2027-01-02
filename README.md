@@ -5,7 +5,7 @@ A SolidCraft plugin that adds one Gridfinity bin per run. Built for SolidCraft 0
 | Field | Meaning |
 |---|---|
 | Length, Width | units of 42 mm |
-| Height | units of 7 mm, without the lip |
+| Height | units of 7 mm, without the lip. The line below the field shows the total height in mm, with the lip if there is one |
 | Stackable | adds a 4 mm lip on top; off gives a flat rim. The feet stay either way |
 | Solid block | inside stays filled, for your own pockets |
 | Wall, Floor | mm; the floor is measured above the feet (1.25 mm puts it at 6 mm, as in the ALEX bins) |
@@ -31,6 +31,7 @@ about 1 s for 2x1, 3 s for 4x3, 8 s for 10x6 (mostly the feet).
 ## Develop
 
 ```sh
+(cd src-plugin && cargo test)   # the line under the height field
 ./build.sh          # component, plugin check, bin-maker.zip
 python3 check.py    # about 15 s: plugin tests, later parameter changes, lip off, stacking
 ```

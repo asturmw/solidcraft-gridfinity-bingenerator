@@ -3,10 +3,11 @@
 //! Every sketch corner has to name a parameter. SolidCraft only pins a corner whose expression
 //! does; a corner given as a plain number is free, and drifts when a parameter changes the size.
 
-wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
 
 use craft::plugin::commands;
 use craft::plugin::types::{CommandFailure, FieldFailure, PluginError};
+use exports::craft::plugin::dialog_provider::Guest as DialogGuest;
 use exports::craft::plugin::entry::Guest;
 use serde_json::{Value, json};
 
@@ -39,7 +40,26 @@ impl Guest for Plugin {
     }
 }
 
+/// Called while the form is open, after every change, with the values shown so far.
+impl DialogGuest for Plugin {
+    fn update_fields(entry: String, values: String) -> Result<String> {
+        let values: Value = serde_json::from_str(&values).map_err(|e| invalid("values", e.to_string()))?;
+        let hint = if entry == "bin" { height_hint(&values) } else { None };
+        Ok(hint.map_or_else(|| json!({}), |hint| json!({"height": {"hint": hint}})).to_string())
+    }
+}
+
 export!(Plugin);
+
+/// The line under the height field. None while the field is empty.
+fn height_hint(values: &Value) -> Option<String> {
+    let body = values["height"].as_i64()? as f64 * UNIT;
+    Some(if values["stackable"].as_bool().unwrap_or(true) {
+        format!("Total height ({} mm, with the {LIP_ABOVE} mm lip)", body + LIP_ABOVE)
+    } else {
+        format!("Total height ({body} mm)")
+    })
+}
 
 struct Bin {
     length: i64,
@@ -351,4 +371,28 @@ fn invalid(field: &str, reason: String) -> PluginError {
 
 fn failed(command: &str, reason: String) -> PluginError {
     PluginError::CommandFailed(CommandFailure { command: command.into(), reason })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn reply(entry: &str, values: Value) -> Value {
+        let reply = <Plugin as DialogGuest>::update_fields(entry.into(), values.to_string());
+        serde_json::from_str(&reply.expect("the hook answers")).expect("the reply is JSON")
+    }
+
+    #[test]
+    fn total_height_follows_height_and_lip() {
+        let hint = |values| reply("bin", values)["height"]["hint"].clone();
+        assert_eq!(hint(json!({"height": 3, "stackable": true})), "Total height (25 mm, with the 4 mm lip)");
+        assert_eq!(hint(json!({"height": 3, "stackable": false})), "Total height (21 mm)");
+        assert_eq!(hint(json!({"height": 30})), "Total height (214 mm, with the 4 mm lip)");
+    }
+
+    #[test]
+    fn no_hint_without_a_height() {
+        assert_eq!(reply("bin", json!({"stackable": true})), json!({}));
+        assert_eq!(reply("other", json!({"height": 3})), json!({}));
+    }
 }
